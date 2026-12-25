@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\TeachingMaterial;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -159,6 +161,23 @@ class PublicPortalController extends Controller
 
     public function download(string $slug): StreamedResponse
     {
+        $storedMaterial = TeachingMaterial::query()
+            ->where('slug', $slug)
+            ->where('is_published', true)
+            ->first();
+
+        if ($storedMaterial !== null) {
+            $disk = Storage::disk(config('filesystems.default'));
+            abort_unless($disk->exists($storedMaterial->file_path), 404);
+
+            $storedMaterial->increment('download_count');
+
+            return $disk->download(
+                $storedMaterial->file_path,
+                Str::slug($storedMaterial->title).'.'.Str::lower($storedMaterial->file_type),
+            );
+        }
+
         $material = collect($this->sampleMaterials())->firstWhere('slug', $slug);
         abort_if($material === null, 404);
 
