@@ -1,0 +1,525 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Repositori Perangkat Ajar — Universitas Pendidikan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6f20072f871a6694===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F2A56',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D8E2FF',
+        'on-primary-container': '#0F2A56',
+        'primary-hover': '#162F5B',
+        'accent': '#EAB308',
+        'on-accent': '#0F172A',
+        'accent-soft': '#FEF9C3',
+        'on-accent-soft': '#713F12',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#F1F5F9',
+        'surface-muted': '#E2E8F0',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#CBD5E1',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Yrsa"', 'sans-serif'],
+        'headline': ['"Commissioner"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Yrsa:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Navbar Resmi Universitas (Identik dengan Beranda) -->
+    <header class="sticky top-0 z-40 bg-primary text-on-primary border-b border-primary-hover">
+      <div class="max-w-7xl mx-auto px-8 h-20 flex items-center justify-between gap-6">
+        <a href="../beranda/Beranda.html" class="flex items-center gap-3 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+          <div class="w-10 h-10 rounded bg-accent text-on-accent flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">school</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display text-headline-sm leading-none text-on-primary">Universitas Pendidikan</span>
+            <span class="font-label text-label-sm text-primary-container">Portal Akademik &amp; Perangkat Ajar</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi Utama" class="flex items-center gap-6">
+          <a href="../beranda/Beranda.html" class="font-label text-label-lg text-on-primary hover:text-accent transition-colors duration-state-change py-1">Beranda</a>
+          <a href="../beranda/Beranda.html#sambutan-rektor" class="font-label text-label-lg text-on-primary hover:text-accent transition-colors duration-state-change py-1">Profil</a>
+          <a href="../beranda/Beranda.html#program-studi" class="font-label text-label-lg text-on-primary hover:text-accent transition-colors duration-state-change py-1">Program Studi</a>
+          <a href="../repositori-perangkat-ajar/RepositoriPerangkatAjar.html" class="font-label text-label-lg text-accent border-b-2 border-accent py-1">Perangkat Ajar</a>
+          <a href="../berita-pengumuman/BeritaPengumuman.html" class="font-label text-label-lg text-on-primary hover:text-accent transition-colors duration-state-change py-1">Berita</a>
+        </nav>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="../login-admin/LoginAdmin.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-accent text-on-accent font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+            <span data-design-text-token="label-lg">Login</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Header Halaman -->
+      <section class="bg-primary text-on-primary py-12 border-b border-primary-hover">
+        <div class="max-w-7xl mx-auto px-8 flex flex-col gap-3">
+          <span class="font-label text-label-sm text-accent">Modul Khusus Akademik</span>
+          <h1 class="font-display text-display-lg text-on-primary">Repositori Perangkat Ajar</h1>
+          <p class="font-body text-body-lg text-primary-container max-w-prose">
+            Temukan dan unduh Rencana Pembelajaran Semester (RPS), modul ajar, bahan tayang, serta lembar kerja resmi dari seluruh program studi.
+          </p>
+        </div>
+      </section>
+
+      <!-- Bilah Pencarian & Filter -->
+      <section class="max-w-7xl mx-auto px-8 pt-8">
+        <div class="bg-surface-card rounded-md border border-outline-variant p-6 flex flex-col gap-5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+            <!-- Pencarian -->
+            <div class="lg:col-span-6">
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Cari Perangkat Ajar</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-3 text-outline text-title-md pointer-events-none" aria-hidden="true">search</span>
+                  <input id="repo-search" type="search" placeholder="Ketik judul dokumen, mata kuliah, atau nama dosen..." class="w-full rounded border border-outline-variant bg-surface pl-10 pr-4 py-2.5 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+              </label>
+            </div>
+
+            <!-- Filter Program Studi -->
+            <div class="lg:col-span-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-on-surface">Filter Program Studi</span>
+                <select id="prodi-filter" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="all">Semua Program Studi</option>
+                  <option value="Teknologi Pendidikan">S1 Teknologi Pendidikan</option>
+                  <option value="Pendidikan Matematika">S1 Pendidikan Matematika</option>
+                  <option value="Pendidikan Guru SD">S1 Pendidikan Guru SD</option>
+                  <option value="Pendidikan Bahasa Indonesia">S1 Pendidikan Bahasa Indonesia</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="lg:col-span-2">
+              <button type="button" id="reset-filter" class="w-full px-4 py-2.5 rounded border border-outline-variant bg-surface-card text-on-surface-variant font-label text-label-lg hover:bg-surface-subtle transition-colors duration-state-change">
+                Atur Ulang
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter Kategori -->
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-outline-variant">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="font-label text-label-lg text-on-surface">Kategori:</span>
+              <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter Kategori Perangkat Ajar">
+                <button type="button" data-cat="all" class="cat-chip px-4 py-1.5 rounded-full bg-primary text-on-primary border border-primary font-label text-label-sm transition-colors duration-state-change">Semua (6)</button>
+                <button type="button" data-cat="RPS" class="cat-chip px-4 py-1.5 rounded-full bg-surface-subtle text-on-surface-variant border border-outline-variant hover:bg-surface-muted font-label text-label-sm transition-colors duration-state-change">RPS</button>
+                <button type="button" data-cat="Modul" class="cat-chip px-4 py-1.5 rounded-full bg-surface-subtle text-on-surface-variant border border-outline-variant hover:bg-surface-muted font-label text-label-sm transition-colors duration-state-change">Modul</button>
+                <button type="button" data-cat="Bahan Tayang" class="cat-chip px-4 py-1.5 rounded-full bg-surface-subtle text-on-surface-variant border border-outline-variant hover:bg-surface-muted font-label text-label-sm transition-colors duration-state-change">Bahan Tayang</button>
+                <button type="button" data-cat="Lembar Kerja" class="cat-chip px-4 py-1.5 rounded-full bg-surface-subtle text-on-surface-variant border border-outline-variant hover:bg-surface-muted font-label text-label-sm transition-colors duration-state-change">Lembar Kerja</button>
+              </div>
+            </div>
+            <span id="repo-count" class="font-label text-label-sm text-primary bg-primary-container px-3 py-1 rounded-sm">Menampilkan 6 perangkat ajar</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Daftar Kartu Perangkat Ajar -->
+      <section class="max-w-7xl mx-auto px-8 py-8 flex flex-col gap-8">
+        <div id="repo-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+
+          <!-- Kartu 1 -->
+          <article data-cat="RPS" data-prodi="Teknologi Pendidikan" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="repo-card bg-surface-card rounded-md border border-outline-variant p-6 flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">RPS</span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm bg-surface-subtle border border-outline-variant text-on-surface font-mono text-mono-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">description</span>
+                  <span>PDF</span>
+                </span>
+              </header>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Rencana Pembelajaran Semester: Pedagogi Digital</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">S1 Teknologi Pendidikan · Dr. Ratna Kusuma</p>
+              <div class="flex items-center justify-between gap-2 pt-1 text-on-surface-variant font-mono text-mono-sm tabular-nums">
+                <span class="inline-flex items-center gap-1">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">hard_drive</span>
+                  <span>2,4 MB</span>
+                </span>
+                <span class="inline-flex items-center gap-1">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                  <span>1.240 unduhan</span>
+                </span>
+              </div>
+            </div>
+            <footer class="flex items-center gap-3 pt-3 border-t border-outline-variant">
+              <a href="../detail-perangkat-ajar/DetailPerangkatAjar.html" class="flex-1 inline-flex items-center justify-center px-4 py-2 rounded bg-surface-card text-primary border border-outline-variant font-label text-label-lg hover:bg-surface-subtle transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Detail</span>
+              </a>
+              <button type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg">Unduh</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Kartu 2 -->
+          <article data-cat="Modul" data-prodi="Pendidikan Guru SD" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="repo-card bg-surface-card rounded-md border border-outline-variant p-6 flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-accent-soft text-on-accent-soft font-label text-label-sm">Modul</span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm bg-surface-subtle border border-outline-variant text-on-surface font-mono text-mono-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">description</span>
+                  <span>PDF</span>
+                </span>
+              </header>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Modul Ajar Asesmen Pembelajaran Kurikulum Merdeka</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">S1 Pendidikan Guru SD · Prof. Bambang Sutrisno</p>
+              <div class="flex items-center justify-between gap-2 pt-1 text-on-surface-variant font-mono text-mono-sm tabular-nums">
+                <span class="inline-flex items-center gap-1">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">hard_drive</span>
+                  <span>4,8 MB</span>
+                </span>
+                <span class="inline-flex items-center gap-1">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                  <span>2.185 unduhan</span>
+                </span>
+              </div>
+            </div>
+            <footer class="flex items-center gap-3 pt-3 border-t border-outline-variant">
+              <a href="../detail-perangkat-ajar/DetailPerangkatAjar.html" class="flex-1 inline-flex items-center justify-center px-4 py-2 rounded bg-surface-card text-primary border border-outline-variant font-label text-label-lg hover:bg-surface-subtle transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Detail</span>
+              </a>
+              <button type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg">Unduh</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Kartu 3 -->
+          <article data-cat="Bahan Tayang" data-prodi="Pendidikan Matematika" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="repo-card bg-surface-card rounded-md border border-outline-variant p-6 flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Bahan Tayang</span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm bg-surface-subtle border border-outline-variant text-on-surface font-mono text-mono-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">slideshow</span>
+                  <span>PPTX</span>
+                </span>
+              </header>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Slide Interaktif Strategi Pembelajaran Matematika</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">S1 Pendidikan Matematika · Dr. Siti Aminah</p>
+              <div class="flex items-center justify-between gap-2 pt-1 text-on-surface-variant font-mono text-mono-sm tabular-nums">
+                <span class="inline-flex items-center gap-1">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">hard_drive</span>
+                  <span>6,1 MB</span>
+                </span>
+                <span class="inline-flex items-center gap-1">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                  <span>964 unduhan</span>
+                </span>
+              </div>
+            </div>
+            <footer class="flex items-center gap-3 pt-3 border-t border-outline-variant">
+              <a href="../detail-perangkat-ajar/DetailPerangkatAjar.html" class="flex-1 inline-flex items-center justify-center px-4 py-2 rounded bg-surface-card text-primary border border-outline-variant font-label text-label-lg hover:bg-surface-subtle transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Detail</span>
+              </a>
+              <button type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg">Unduh</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Kartu 4 -->
+          <article data-cat="Lembar Kerja" data-prodi="Pendidikan Bahasa Indonesia" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="repo-card bg-surface-card rounded-md border border-outline-variant p-6 flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">Lembar Kerja</span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm bg-surface-subtle border border-outline-variant text-on-surface font-mono text-mono-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">article</span>
+                  <span>DOCX</span>
+                </span>
+              </header>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">LKPD Analisis Teks Eksposisi dan Argumentasi</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">S1 Pendidikan Bahasa Indonesia · Dra. Lestari Putri</p>
+              <div class="flex items-center justify-between gap-2 pt-1 text-on-surface-variant font-mono text-mono-sm tabular-nums">
+                <span class="inline-flex items-center gap-1">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">hard_drive</span>
+                  <span>1,2 MB</span>
+                </span>
+                <span class="inline-flex items-center gap-1">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                  <span>742 unduhan</span>
+                </span>
+              </div>
+            </div>
+            <footer class="flex items-center gap-3 pt-3 border-t border-outline-variant">
+              <a href="../detail-perangkat-ajar/DetailPerangkatAjar.html" class="flex-1 inline-flex items-center justify-center px-4 py-2 rounded bg-surface-card text-primary border border-outline-variant font-label text-label-lg hover:bg-surface-subtle transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Detail</span>
+              </a>
+              <button type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg">Unduh</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Kartu 5 -->
+          <article data-cat="RPS" data-prodi="Pendidikan Matematika" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="repo-card bg-surface-card rounded-md border border-outline-variant p-6 flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">RPS</span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm bg-surface-subtle border border-outline-variant text-on-surface font-mono text-mono-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">description</span>
+                  <span>PDF</span>
+                </span>
+              </header>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">RPS Kalkulus Diferensial &amp; Pemodelan</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">S1 Pendidikan Matematika · Dr. Hendro Wibowo</p>
+              <div class="flex items-center justify-between gap-2 pt-1 text-on-surface-variant font-mono text-mono-sm tabular-nums">
+                <span class="inline-flex items-center gap-1">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">hard_drive</span>
+                  <span>1,9 MB</span>
+                </span>
+                <span class="inline-flex items-center gap-1">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                  <span>835 unduhan</span>
+                </span>
+              </div>
+            </div>
+            <footer class="flex items-center gap-3 pt-3 border-t border-outline-variant">
+              <a href="../detail-perangkat-ajar/DetailPerangkatAjar.html" class="flex-1 inline-flex items-center justify-center px-4 py-2 rounded bg-surface-card text-primary border border-outline-variant font-label text-label-lg hover:bg-surface-subtle transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Detail</span>
+              </a>
+              <button type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg">Unduh</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Kartu 6 -->
+          <article data-cat="Modul" data-prodi="Teknologi Pendidikan" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="repo-card bg-surface-card rounded-md border border-outline-variant p-6 flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-accent-soft text-on-accent-soft font-label text-label-sm">Modul</span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm bg-surface-subtle border border-outline-variant text-on-surface font-mono text-mono-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">description</span>
+                  <span>PDF</span>
+                </span>
+              </header>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Desain Instruksional Berbasis Proyek (PjBL)</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">S1 Teknologi Pendidikan · M. Fajar Nugroho, M.Pd.</p>
+              <div class="flex items-center justify-between gap-2 pt-1 text-on-surface-variant font-mono text-mono-sm tabular-nums">
+                <span class="inline-flex items-center gap-1">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">hard_drive</span>
+                  <span>3,5 MB</span>
+                </span>
+                <span class="inline-flex items-center gap-1">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                  <span>1.512 unduhan</span>
+                </span>
+              </div>
+            </div>
+            <footer class="flex items-center gap-3 pt-3 border-t border-outline-variant">
+              <a href="../detail-perangkat-ajar/DetailPerangkatAjar.html" class="flex-1 inline-flex items-center justify-center px-4 py-2 rounded bg-surface-card text-primary border border-outline-variant font-label text-label-lg hover:bg-surface-subtle transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Detail</span>
+              </a>
+              <button type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg">Unduh</span>
+              </button>
+            </footer>
+          </article>
+
+        </div>
+
+        <!-- Paginasi -->
+        <nav aria-label="Paginasi Repositori" class="flex items-center justify-between pt-4 border-t border-outline-variant">
+          <span class="font-body text-body-md text-on-surface-variant">Halaman 1 dari 8</span>
+          <div class="flex items-center gap-2">
+            <button type="button" disabled class="px-3.5 py-2 rounded border border-outline-variant bg-surface-subtle text-outline font-label text-label-sm cursor-not-allowed">Sebelumnya</button>
+            <button type="button" class="w-9 h-9 rounded bg-primary text-on-primary font-label text-label-sm">1</button>
+            <button type="button" class="w-9 h-9 rounded border border-outline-variant bg-surface-card text-on-surface hover:bg-surface-subtle font-label text-label-sm">2</button>
+            <button type="button" class="w-9 h-9 rounded border border-outline-variant bg-surface-card text-on-surface hover:bg-surface-subtle font-label text-label-sm">3</button>
+            <span class="px-2 text-outline">...</span>
+            <button type="button" class="w-9 h-9 rounded border border-outline-variant bg-surface-card text-on-surface hover:bg-surface-subtle font-label text-label-sm">8</button>
+            <button type="button" class="px-3.5 py-2 rounded border border-outline-variant bg-surface-card text-primary hover:bg-surface-subtle font-label text-label-sm">Berikutnya</button>
+          </div>
+        </nav>
+      </section>
+    </main>
+
+    <!-- Footer Sistem Informasi (Identik dengan Beranda) -->
+    <footer class="bg-on-surface text-on-primary border-t border-outline">
+      <div class="max-w-7xl mx-auto px-8 py-12 grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div class="md:col-span-5 flex flex-col gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded bg-accent text-on-accent flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+            </div>
+            <span class="font-display text-headline-sm text-on-primary">Universitas Pendidikan Nusantara</span>
+          </div>
+          <p class="font-body text-body-md text-outline-variant max-w-prose">
+            Jl. Pendidikan Raya No. 108, Bandung, Jawa Barat 40154. Pusat keunggulan riset kependidikan dan pengembangan perangkat ajar terbuka.
+          </p>
+          <p class="font-mono text-mono-sm text-outline-variant">humas@univpendidikan.ac.id · (022) 2013-163</p>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-3">
+          <h3 class="font-title text-title-md text-accent">Tautan Sistem Informasi</h3>
+          <ul class="grid grid-cols-2 gap-2 font-body text-body-md text-outline-variant">
+            <li><a href="#" class="hover:text-accent transition-colors duration-state-change">SIAKAD Terpadu</a></li>
+            <li><a href="#" class="hover:text-accent transition-colors duration-state-change">LMS E-Learning</a></li>
+            <li><a href="../repositori-perangkat-ajar/RepositoriPerangkatAjar.html" class="hover:text-accent transition-colors duration-state-change">Repositori Ajar</a></li>
+            <li><a href="#" class="hover:text-accent transition-colors duration-state-change">Jurnal Ilmiah</a></li>
+            <li><a href="#" class="hover:text-accent transition-colors duration-state-change">Perpustakaan Digital</a></li>
+            <li><a href="#" class="hover:text-accent transition-colors duration-state-change">Tracer Study</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-3">
+          <h3 class="font-title text-title-md text-accent">Akses Cepat</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-md text-outline-variant">
+            <li><a href="../berita-pengumuman/BeritaPengumuman.html" class="hover:text-accent transition-colors duration-state-change">Berita &amp; Pengumuman</a></li>
+            <li><a href="../login-admin/LoginAdmin.html" class="hover:text-accent transition-colors duration-state-change">Portal Admin</a></li>
+            <li><a href="#" class="hover:text-accent transition-colors duration-state-change">Kalender Akademik</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-outline-variant/20 py-4 px-8 max-w-7xl mx-auto flex items-center justify-between text-label-sm text-outline-variant">
+        <span>© 2026 Universitas Pendidikan Nusantara. Hak Cipta Dilindungi.</span>
+        <span>Portal Akademik Resmi</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var searchInput = document.getElementById('repo-search');
+      var prodiSelect = document.getElementById('prodi-filter');
+      var chips = document.querySelectorAll('.cat-chip');
+      var cards = document.querySelectorAll('.repo-card');
+      var countEl = document.getElementById('repo-count');
+      var activeCat = 'all';
+
+      function applyFilter() {
+        var q = searchInput.value.toLowerCase().trim();
+        var prodi = prodiSelect.value;
+        var visible = 0;
+        cards.forEach(function (card) {
+          var catMatch = activeCat === 'all' || card.getAttribute('data-cat') === activeCat;
+          var prodiMatch = prodi === 'all' || card.getAttribute('data-prodi') === prodi;
+          var textMatch = q === '' || card.textContent.toLowerCase().indexOf(q) !== -1;
+          if (catMatch && prodiMatch && textMatch) {
+            card.hidden = false;
+            visible++;
+          } else {
+            card.hidden = true;
+          }
+        });
+        countEl.textContent = 'Menampilkan ' + visible + ' perangkat ajar';
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeCat = chip.getAttribute('data-cat');
+          chips.forEach(function (c) {
+            c.classList.remove('bg-primary', 'text-on-primary');
+            c.classList.add('bg-surface-subtle', 'text-on-surface-variant');
+          });
+          chip.classList.remove('bg-surface-subtle', 'text-on-surface-variant');
+          chip.classList.add('bg-primary', 'text-on-primary');
+          applyFilter();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilter);
+      prodiSelect.addEventListener('change', applyFilter);
+      document.getElementById('reset-filter').addEventListener('click', function () {
+        searchInput.value = '';
+        prodiSelect.value = 'all';
+        chips[0].click();
+      });
+    })();
+  </script>
+
+
+</body></html>
