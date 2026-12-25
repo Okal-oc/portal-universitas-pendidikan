@@ -14,6 +14,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\StreamedResponse;
+use Throwable;
 
 class PublicPortalController extends Controller
 {
@@ -179,8 +180,16 @@ class PublicPortalController extends Controller
     public function download(string $slug): StreamedResponse
     {
         $material = TeachingMaterial::query()->where('slug', $slug)->where('is_published', true)->firstOrFail();
-        $disk = Storage::disk(config('filesystems.default'));
-        abort_unless($disk->exists($material->file_path), 404);
+        $diskName = (string) config('filesystems.default');
+        $disk = Storage::disk($diskName);
+
+        try {
+            $fileExists = $disk->exists($material->file_path);
+        } catch (Throwable) {
+            $fileExists = false;
+        }
+
+        abort_unless($fileExists, 404);
         $material->increment('download_count');
 
         return $disk->download(
@@ -262,10 +271,26 @@ class PublicPortalController extends Controller
             return null;
         }
 
-        $disk = Storage::disk(config('filesystems.default'));
+        $diskName = (string) config('filesystems.default');
+        $disk = Storage::disk($diskName);
+        $driver = config('filesystems.disks.'.$diskName.'.driver');
 
-        if (! $disk->exists($path)) {
-            return asset($path);
+        if ($driver !== 'local') {
+            try {
+                return $disk->url($path);
+            } catch (Throwable) {
+                return null;
+            }
+        }
+
+        try {
+            $fileExists = $disk->exists($path);
+        } catch (Throwable) {
+            $fileExists = false;
+        }
+
+        if (! $fileExists) {
+            return Str::startsWith($path, 'portal/') ? null : asset($path);
         }
 
         return Str::startsWith($path, 'portal/') ? route('media.show', ['path' => $path]) : $disk->url($path);
