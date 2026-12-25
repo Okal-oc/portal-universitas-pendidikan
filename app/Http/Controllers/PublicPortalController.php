@@ -14,12 +14,14 @@ use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use Symfony\Component\HttpFoundation\StreamedResponse;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Throwable;
 
 class PublicPortalController extends Controller
 {
+    private const SEEDED_SAMPLE_FILE_PATH = 'teaching-materials/contoh-perangkat-ajar.pdf';
+
     public function home()
     {
         $slides = HeroSlide::query()->where('is_published', true)->orderBy('sort_order')->get()->map(fn (HeroSlide $slide): array => [
@@ -185,7 +187,7 @@ class PublicPortalController extends Controller
         return view('public.materials.show', ['material' => $this->materialData($material), 'relatedMaterials' => $relatedMaterials]);
     }
 
-    public function download(string $slug): StreamedResponse
+    public function download(string $slug): Response
     {
         $material = TeachingMaterial::query()->where('slug', $slug)->where('is_published', true)->firstOrFail();
         $path = (string) $material->file_path;
@@ -194,33 +196,47 @@ class PublicPortalController extends Controller
             abort(404);
         }
 
+        $isSeederSample = $path === self::SEEDED_SAMPLE_FILE_PATH;
         $diskName = (string) config('filesystems.default', 'public');
         /** @var FilesystemAdapter $disk */
         $disk = Storage::disk($diskName);
+        $extension = Str::lower((string) $material->file_type) ?: 'pdf';
+        $filename = (Str::slug($material->title) ?: 'perangkat-ajar').'.'.$extension;
+        $fileExists = false;
+        $response = null;
 
         try {
             $fileExists = $disk->exists($path);
-        } catch (Throwable $e) {
-            report($e);
-            $fileExists = false;
+        } catch (Throwable $exception) {
+            report($exception);
         }
 
-        if (! $fileExists) {
-            abort(404);
-        }
+        if ($fileExists) {
+            try {
+                $response = $disk->download($path, $filename);
+            } catch (Throwable $exception) {
+                report($exception);
 
-        $extension = Str::lower((string) $material->file_type) ?: 'pdf';
-        $filename = (Str::slug($material->title) ?: 'perangkat-ajar').'.'.$extension;
+                if (! $isSeederSample) {
+                    if ($exception instanceof HttpExceptionInterface) {
+                        throw $exception;
+                    }
 
-        try {
-            $response = $disk->download($path, $filename);
-        } catch (Throwable $e) {
-            if ($e instanceof HttpExceptionInterface) {
-                throw $e;
+                    abort(404);
+                }
             }
+        }
 
-            report($e);
-            abort(404);
+        if (! $response instanceof Response) {
+            abort_unless($isSeederSample, 404);
+
+            $samplePath = public_path('samples/teaching-material.pdf');
+            abort_unless(is_file($samplePath), 404);
+
+            $response = response()->download($samplePath, $filename, [
+                'Content-Type' => 'application/pdf',
+                'Content-Disposition' => 'attachment; filename="'.$filename.'"',
+            ]);
         }
 
         $material->increment('download_count');

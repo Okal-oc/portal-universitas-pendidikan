@@ -85,6 +85,47 @@ class AdminCrudTest extends TestCase
         $this->assertSame(1, $material->fresh()->download_count);
     }
 
+    public function test_seeded_material_download_falls_back_to_bundled_pdf_and_increments_count(): void
+    {
+        config(['filesystems.default' => 'public']);
+        Storage::fake('public');
+        $seedPath = 'teaching-materials/contoh-perangkat-ajar.pdf';
+        $material = TeachingMaterial::factory()->create([
+            'title' => 'Perangkat Ajar Seeder',
+            'slug' => 'perangkat-ajar-seeder',
+            'file_path' => $seedPath,
+            'file_type' => 'PDF',
+            'download_count' => 0,
+            'is_published' => true,
+        ]);
+
+        Storage::disk('public')->assertMissing($seedPath);
+
+        $response = $this->get(route('materials.download', $material->slug))
+            ->assertDownload('perangkat-ajar-seeder.pdf');
+
+        $this->assertSame('application/pdf', $response->headers->get('Content-Type'));
+        $this->assertStringContainsString('attachment', (string) $response->headers->get('Content-Disposition'));
+
+        $this->assertSame(1, $material->fresh()->download_count);
+        $this->assertStringStartsWith('%PDF-', file_get_contents(public_path('samples/teaching-material.pdf')));
+    }
+
+    public function test_missing_uploaded_material_does_not_use_the_seeder_fallback(): void
+    {
+        config(['filesystems.default' => 'public']);
+        Storage::fake('public');
+        $material = TeachingMaterial::factory()->create([
+            'file_path' => 'portal/teaching-materials/missing.pdf',
+            'file_type' => 'PDF',
+            'download_count' => 0,
+            'is_published' => true,
+        ]);
+
+        $this->get(route('materials.download', $material->slug))->assertNotFound();
+        $this->assertSame(0, $material->fresh()->download_count);
+    }
+
     public function test_upload_validation_enforces_image_and_teaching_material_size_limits(): void
     {
         config(['filesystems.default' => 'public']);
