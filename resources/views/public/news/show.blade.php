@@ -8,7 +8,7 @@
     <div class="grid items-start gap-8 lg:grid-cols-12">
         <article class="overflow-hidden rounded-xl border border-border bg-white lg:col-span-8">
             @if ($post['image'])
-                <img src="{{ asset($post['image']) }}" alt="" class="h-64 w-full object-cover sm:h-96" fetchpriority="high">
+                <img src="{{ $post['image'] }}" alt="" class="h-64 w-full object-cover sm:h-96" fetchpriority="high">
             @else
                 <div class="flex h-56 items-end bg-[radial-gradient(circle_at_78%_22%,#eab308_0,transparent_24%),linear-gradient(135deg,#d8e2ff,#f1f5f9_58%,#cbd5e1)] p-6 sm:h-72"><span class="rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-primary">{{ $post['type'] }}</span></div>
             @endif

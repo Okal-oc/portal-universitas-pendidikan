@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AdminModuleController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\PublicMediaController;
 use App\Http\Controllers\PublicPortalController;
 use App\Models\Facility;
 use App\Models\HeroSlide;
@@ -13,6 +14,8 @@ use App\Models\TeachingMaterial;
 use App\Models\Testimonial;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/media/{path}', [PublicMediaController::class, 'show'])->where('path', '.*')->name('media.show');
 
 Route::controller(PublicPortalController::class)->group(function (): void {
     Route::get('/', 'home')->name('home');
@@ -41,40 +44,35 @@ Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin,editor'])->group(function (): void {
     Route::get('/', [AdminModuleController::class, 'dashboard'])->name('dashboard');
 
-    Route::get('/users', [AdminModuleController::class, 'index'])
-        ->defaults('module', 'users')
-        ->can('viewAny', User::class)
-        ->name('users.index');
-    Route::get('/pages', [AdminModuleController::class, 'index'])
-        ->defaults('module', 'pages')
-        ->can('viewAny', Page::class)
-        ->name('pages.index');
-    Route::get('/posts', [AdminModuleController::class, 'index'])
-        ->defaults('module', 'posts')
-        ->can('viewAny', Post::class)
-        ->name('posts.index');
-    Route::get('/study-programs', [AdminModuleController::class, 'index'])
-        ->defaults('module', 'study-programs')
-        ->can('viewAny', StudyProgram::class)
-        ->name('study-programs.index');
-    Route::get('/facilities', [AdminModuleController::class, 'index'])
-        ->defaults('module', 'facilities')
-        ->can('viewAny', Facility::class)
-        ->name('facilities.index');
-    Route::get('/hero-slides', [AdminModuleController::class, 'index'])
-        ->defaults('module', 'hero-slides')
-        ->can('viewAny', HeroSlide::class)
-        ->name('hero-slides.index');
-    Route::get('/testimonials', [AdminModuleController::class, 'index'])
-        ->defaults('module', 'testimonials')
-        ->can('viewAny', Testimonial::class)
-        ->name('testimonials.index');
-    Route::get('/site-links', [AdminModuleController::class, 'index'])
-        ->defaults('module', 'site-links')
-        ->can('viewAny', SiteLink::class)
-        ->name('site-links.index');
-    Route::get('/teaching-materials', [AdminModuleController::class, 'index'])
-        ->defaults('module', 'teaching-materials')
-        ->can('viewAny', TeachingMaterial::class)
-        ->name('teaching-materials.index');
+    $modules = [
+        'hero-slides', 'pages', 'study-programs', 'facilities', 'posts',
+        'testimonials', 'site-links', 'users', 'teaching-materials',
+    ];
+
+    foreach ($modules as $module) {
+        Route::get('/'.$module, [AdminModuleController::class, 'index'])
+            ->defaults('module', $module)
+            ->can('viewAny', match ($module) {
+                'hero-slides' => HeroSlide::class,
+                'pages' => Page::class,
+                'study-programs' => StudyProgram::class,
+                'facilities' => Facility::class,
+                'posts' => Post::class,
+                'testimonials' => Testimonial::class,
+                'site-links' => SiteLink::class,
+                'users' => User::class,
+                'teaching-materials' => TeachingMaterial::class,
+            })
+            ->name($module.'.index');
+        Route::get('/'.$module.'/create', [AdminModuleController::class, 'create'])
+            ->defaults('module', $module)->name($module.'.create');
+        Route::post('/'.$module, [AdminModuleController::class, 'store'])
+            ->defaults('module', $module)->name($module.'.store');
+        Route::get('/'.$module.'/{record}/edit', [AdminModuleController::class, 'edit'])
+            ->defaults('module', $module)->name($module.'.edit');
+        Route::put('/'.$module.'/{record}', [AdminModuleController::class, 'update'])
+            ->defaults('module', $module)->name($module.'.update');
+        Route::delete('/'.$module.'/{record}', [AdminModuleController::class, 'destroy'])
+            ->defaults('module', $module)->name($module.'.destroy');
+    }
 });

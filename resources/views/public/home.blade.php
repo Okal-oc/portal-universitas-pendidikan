@@ -3,8 +3,9 @@
 @section('title', 'Beranda')
 
 @section('content')
+@if ($slides->isNotEmpty())
 <section class="relative isolate overflow-hidden bg-primary text-white" x-data="{ slides: @js($slides), active: 0, next() { this.active = (this.active + 1) % this.slides.length }, previous() { this.active = (this.active - 1 + this.slides.length) % this.slides.length } }" aria-label="Sorotan utama">
-    <div class="soft-grid absolute inset-0 -z-10 bg-cover bg-center opacity-60" style="background-image: linear-gradient(150deg, rgb(15 42 86 / 0%) 45%, rgb(15 42 86 / 72%) 100%), url('{{ asset('images/hero-campus.jpg') }}')"></div>
+    <div class="soft-grid absolute inset-0 -z-10 bg-cover bg-center opacity-60" x-bind:style="slides[active].image ? `background-image: linear-gradient(150deg, rgb(15 42 86 / 0%) 45%, rgb(15 42 86 / 72%) 100%), url('${slides[active].image}')` : ''"></div>
     <div class="absolute inset-0 -z-10 bg-gradient-to-r from-primary via-primary/95 to-primary/45"></div>
     <div class="page-wrap grid min-h-[590px] items-center gap-10 py-14 lg:grid-cols-12 lg:py-20">
         <div class="lg:col-span-7">
@@ -14,10 +15,8 @@
             <h1 class="mt-6 max-w-3xl font-display text-4xl font-bold leading-[1.08] text-balance sm:text-5xl lg:text-6xl" x-text="slides[active].title">{{ $slides[0]['title'] }}</h1>
             <p class="mt-5 max-w-2xl text-base leading-7 text-blue-100 sm:text-lg sm:leading-8" x-text="slides[active].description">{{ $slides[0]['description'] }}</p>
             <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a href="{{ route('materials.index') }}" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-bold text-ink transition hover:bg-yellow-300">
-                    <x-public.icon name="book" class="h-5 w-5" />Buka Repositori Perangkat Ajar
-                </a>
-                <a href="{{ route('programs.index') }}" class="inline-flex min-h-12 items-center justify-center rounded-md border border-white/40 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10">Lihat Program Studi</a>
+                <a x-show="slides[active].primary_cta_label && slides[active].primary_cta_url" x-bind:href="slides[active].primary_cta_url" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-bold text-ink transition hover:bg-yellow-300"><x-public.icon name="book" class="h-5 w-5" /><span x-text="slides[active].primary_cta_label">{{ $slides->first()['primary_cta_label'] }}</span></a>
+                <a x-show="slides[active].secondary_cta_label && slides[active].secondary_cta_url" x-bind:href="slides[active].secondary_cta_url" class="inline-flex min-h-12 items-center justify-center rounded-md border border-white/40 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10"><span x-text="slides[active].secondary_cta_label">{{ $slides->first()['secondary_cta_label'] }}</span></a>
             </div>
             <div class="mt-9 flex items-center gap-3">
                 <button type="button" @click="previous()" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/40 text-white transition hover:border-accent hover:text-accent" aria-label="Slide sebelumnya"><x-public.icon name="chevron-left" class="h-5 w-5" /></button>
@@ -33,10 +32,11 @@
         <div class="relative hidden lg:col-span-5 lg:block">
             <div class="absolute -inset-5 rotate-3 rounded-2xl border border-white/20"></div>
             <div class="relative overflow-hidden rounded-2xl border border-white/20 bg-white/10 p-3 shadow-2xl">
-                <img src="{{ asset('images/hero-campus.jpg') }}" alt="Suasana kampus Universitas Pendidikan" class="h-[390px] w-full rounded-xl object-cover" fetchpriority="high">
+                <template x-if="slides[active].image"><img x-bind:src="slides[active].image" alt="" class="h-[390px] w-full rounded-xl object-cover" fetchpriority="high"></template>
+                <div x-show="!slides[active].image" class="flex h-[390px] items-center justify-center bg-white/10"><x-public.icon name="school" class="h-24 w-24 text-white/40" /></div>
                 <div class="absolute inset-x-7 bottom-7 rounded-xl border border-white/20 bg-primary/85 p-5 text-white backdrop-blur">
-                    <p class="text-xs font-bold uppercase tracking-[0.16em] text-accent">Universitas Pendidikan</p>
-                    <p class="mt-2 font-display text-2xl font-bold">Ruang tumbuh untuk setiap pendidik.</p>
+                    <p class="text-xs font-bold uppercase tracking-[0.16em] text-accent" x-text="slides[active].eyebrow"></p>
+                    <p class="mt-2 font-display text-2xl font-bold" x-text="slides[active].title"></p>
                 </div>
             </div>
             <div class="absolute -right-6 -top-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-accent text-primary shadow-xl"><x-public.icon name="sparkles" class="h-8 w-8" /></div>
@@ -44,27 +44,31 @@
     </div>
     <div class="absolute bottom-0 right-0 hidden h-24 w-1/3 rounded-tl-[5rem] bg-accent/10 lg:block"></div>
 </section>
+@else
+<section class="bg-primary py-20 text-white"><div class="page-wrap"><h1 class="font-display text-4xl font-bold">Sorotan kampus akan segera hadir</h1></div></section>
+@endif
 
+@if (!empty($welcome))
 <section id="sambutan-rektor" class="page-wrap section-space">
     <div class="grid overflow-hidden rounded-2xl border border-border bg-card shadow-sm lg:grid-cols-12">
         <div class="relative min-h-[320px] bg-subtle sm:min-h-[390px] lg:col-span-5">
-            <img src="{{ asset('images/rektor.jpg') }}" alt="Rektor Universitas Pendidikan" class="absolute inset-0 h-full w-full object-cover object-top" loading="lazy">
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary/90 to-transparent p-6 pt-20 text-white">
-                <p class="font-display text-2xl font-bold">Prof. Dr. Arman Setiawan, M.Pd.</p>
-                <p class="mt-1 text-sm text-blue-100">Rektor Universitas Pendidikan</p>
-            </div>
+            <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary-container via-subtle to-accent-soft"><x-public.icon name="school" class="h-28 w-28 text-primary/30" /></div>
+            @if (!empty($welcome['author']))<div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary/90 to-transparent p-6 pt-20 text-white">
+                <p class="font-display text-2xl font-bold">{{ $welcome['author'] }}</p>
+                <p class="mt-1 text-sm text-blue-100">{{ $welcome['position'] ?? '' }}</p>
+            </div>@endif
         </div>
         <div class="flex flex-col justify-center p-6 sm:p-10 lg:col-span-7 lg:p-12">
             <span class="eyebrow">Sambutan Rektor</span>
-            <h2 class="mt-3 font-display text-3xl font-bold leading-tight text-primary sm:text-4xl">Transformasi pendidikan dimulai dari pengetahuan yang dibagikan.</h2>
+            <h2 class="mt-3 font-display text-3xl font-bold leading-tight text-primary sm:text-4xl">{{ $welcome['heading'] ?? '' }}</h2>
             <div class="prose-copy mt-5 text-sm leading-7 text-secondary sm:text-base">
-                <p>Selamat datang di portal resmi Universitas Pendidikan. Kami berkomitmen menghadirkan ekosistem akademik yang terbuka, kolaboratif, dan tanggap terhadap perkembangan dunia pendidikan.</p>
-                <p>Melalui repositori perangkat ajar, sivitas akademika dan praktisi pendidikan dapat menjelajahi bahan belajar yang disusun untuk mendukung pembelajaran bermutu.</p>
+                <p>{{ $welcome['body'] ?? '' }}</p>
             </div>
             <a href="{{ route('profile') }}" class="mt-6 inline-flex items-center gap-2 self-start text-sm font-bold text-primary hover:text-primary-hover">Kenali universitas kami <x-public.icon name="arrow-right" class="h-4 w-4" /></a>
         </div>
     </div>
 </section>
+@endif
 
 <section class="bg-white py-16 sm:py-20">
     <div class="page-wrap">
@@ -84,7 +88,7 @@
                         <a href="{{ route('news.show', $announcement['slug']) }}" class="surface-card group flex min-h-[132px] overflow-hidden">
                             <span class="block w-24 shrink-0 overflow-hidden bg-subtle sm:w-28">
                                 @if ($announcement['image'])
-                                    <img src="{{ asset($announcement['image']) }}" alt="" class="h-full min-h-[132px] w-full object-cover" loading="lazy">
+                                    <img src="{{ $announcement['image'] }}" alt="" class="h-full min-h-[132px] w-full object-cover" loading="lazy">
                                 @else
                                     <x-public.image-placeholder class="h-full min-h-[132px] w-full" />
                                 @endif
@@ -103,7 +107,7 @@
     <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         @foreach ($programs as $program)
             <a href="{{ route('programs.show', $program['slug']) }}" class="surface-card group flex h-full flex-col p-6">
-                <div class="flex items-start justify-between gap-4"><span class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-container font-display text-2xl font-bold text-primary">{{ $program['icon'] }}</span><span class="rounded-full bg-green-50 px-3 py-1 text-xs font-bold text-green-800">Akreditasi {{ $program['accreditation'] }}</span></div>
+                <div class="flex items-start justify-between gap-4"><span class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-container text-primary"><x-public.icon name="school" class="h-6 w-6" /></span>@if($program['accreditation'])<span class="rounded-full bg-green-50 px-3 py-1 text-xs font-bold text-green-800">Akreditasi {{ $program['accreditation'] }}</span>@endif</div>
                 <p class="mt-5 text-xs font-bold uppercase tracking-wider text-secondary">{{ $program['degree'] }} · {{ $program['faculty'] }}</p>
                 <h3 class="mt-2 font-display text-2xl font-bold leading-tight text-primary group-hover:text-primary-hover">{{ $program['name'] }}</h3>
                 <p class="mt-3 flex-1 text-sm leading-6 text-secondary">{{ $program['description'] }}</p>
@@ -120,7 +124,7 @@
             @foreach ($facilities as $facility)
                 <article class="overflow-hidden rounded-xl border border-white/15 bg-white/10 sm:grid sm:grid-cols-5">
                     @if ($facility['image'])
-                        <img src="{{ asset($facility['image']) }}" alt="{{ $facility['name'] }}" class="h-48 w-full object-cover sm:col-span-2 sm:h-full" loading="lazy">
+                        <img src="{{ $facility['image'] }}" alt="{{ $facility['name'] }}" class="h-48 w-full object-cover sm:col-span-2 sm:h-full" loading="lazy">
                     @else
                         <x-public.image-placeholder icon="book" class="h-48 w-full sm:h-full sm:min-h-48 sm:col-span-2" />
                     @endif
@@ -149,7 +153,7 @@
                     <x-public.icon name="quote" class="h-7 w-7 text-accent" />
                     <blockquote class="mt-4 text-sm leading-6 text-secondary">“{{ $testimonial['quote'] }}”</blockquote>
                     <figcaption class="mt-6 flex items-center gap-3 border-t border-border pt-5">
-                        <span class="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">{{ $testimonial['initials'] }}</span>
+                        @if($testimonial['avatar'])<img src="{{ $testimonial['avatar'] }}" alt="" class="h-11 w-11 rounded-full object-cover">@else<span class="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">{{ $testimonial['initials'] }}</span>@endif
                         <span><span class="block text-sm font-bold text-ink">{{ $testimonial['name'] }}</span><span class="mt-1 block text-xs text-secondary">{{ $testimonial['role'] }}</span></span>
                     </figcaption>
                 </figure>

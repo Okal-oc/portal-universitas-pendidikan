@@ -16,12 +16,10 @@
             <div class="mt-6">
                 <h2 class="font-display text-2xl font-bold text-primary">Deskripsi Perangkat Ajar</h2>
                 <p class="mt-3 text-sm leading-7 text-secondary sm:text-base">{{ $material['description'] }}</p>
-                <p class="mt-4 text-sm leading-7 text-secondary">Dokumen ini dapat digunakan sebagai rujukan belajar dan disesuaikan dengan kebutuhan pembelajaran. Mohon mencantumkan sumber dan nama penyusun saat mengutip atau membagikan kembali materi.</p>
             </div>
             <div class="mt-7 rounded-lg bg-surface p-4 sm:p-5">
                 <h2 class="text-sm font-bold text-ink">Tentang dokumen</h2>
                 <dl class="mt-3 grid gap-4 text-sm sm:grid-cols-2">
-                    <div><dt class="text-xs text-secondary">Mata kuliah</dt><dd class="mt-1 font-semibold text-ink">{{ $material['course'] }}</dd></div>
                     <div><dt class="text-xs text-secondary">Program studi</dt><dd class="mt-1 font-semibold text-ink">{{ $material['program'] }}</dd></div>
                     <div><dt class="text-xs text-secondary">Kategori</dt><dd class="mt-1 font-semibold text-ink">{{ $material['category'] }}</dd></div>
                     <div><dt class="text-xs text-secondary">Penyusun</dt><dd class="mt-1 font-semibold text-ink">{{ $material['author'] }}</dd></div>
@@ -29,7 +27,7 @@
             </div>
         </article>
         <aside class="rounded-xl border border-border bg-white p-5 sm:p-6 lg:col-span-4">
-            <div class="flex h-40 items-center justify-center rounded-lg border border-border bg-gradient-to-br from-primary-container to-subtle"><span class="flex h-20 w-20 items-center justify-center rounded-2xl bg-white text-primary shadow-sm"><x-public.icon name="file" class="h-10 w-10" /></span></div>
+            <div class="flex h-40 items-center justify-center overflow-hidden rounded-lg border border-border bg-gradient-to-br from-primary-container to-subtle">@if($material['cover'])<img src="{{ $material['cover'] }}" alt="Sampul {{ $material['title'] }}" class="h-full w-full object-cover">@else<span class="flex h-20 w-20 items-center justify-center rounded-2xl bg-white text-primary shadow-sm"><x-public.icon name="file" class="h-10 w-10" /></span>@endif</div>
             <div class="mt-5 flex items-center justify-between"><span class="text-sm font-semibold text-ink">Informasi berkas</span><span class="rounded-sm border border-border bg-subtle px-2.5 py-1 font-mono text-xs font-bold text-secondary">{{ $material['file_type'] }}</span></div>
             <dl class="mt-3 divide-y divide-border text-sm">
                 <div class="flex justify-between gap-3 py-3"><dt class="text-secondary">Ukuran berkas</dt><dd class="font-mono font-semibold text-ink">{{ $material['size'] }}</dd></div>
@@ -37,7 +35,7 @@
                 <div class="flex justify-between gap-3 py-3"><dt class="text-secondary">Format</dt><dd class="font-mono font-semibold text-ink">{{ $material['file_type'] }}</dd></div>
             </dl>
             <a href="{{ route('materials.download', $material['slug']) }}" class="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-primary px-4 py-3 text-sm font-bold text-white transition hover:bg-primary-hover"><x-public.icon name="download" class="h-5 w-5" />Unduh Perangkat Ajar</a>
-            <p class="mt-3 text-center text-xs leading-5 text-secondary">Unduhan demonstrasi · dokumen PDF contoh</p>
+            <p class="mt-3 text-center text-xs leading-5 text-secondary">Format berkas: {{ $material['file_type'] }}</p>
             <a href="{{ route('materials.index') }}" class="mt-5 inline-flex w-full items-center justify-center gap-2 text-sm font-bold text-primary hover:text-primary-hover"><x-public.icon name="chevron-left" class="h-4 w-4" />Kembali ke repositori</a>
         </aside>
     </div>

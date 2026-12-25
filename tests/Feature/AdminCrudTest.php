@@ -1,0 +1,149 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Post;
+use App\Models\StudyProgram;
+use App\Models\TeachingMaterial;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
+
+class AdminCrudTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_admin_can_create_search_update_and_delete_posts(): void
+    {
+        $this->actingAs(User::factory()->create(['role' => 'admin']));
+
+        $this->post(route('admin.posts.store'), [
+            'title' => 'Berita Baru dari Kampus',
+            'type' => 'Berita',
+            'author_name' => 'Humas',
+            'excerpt' => 'Ringkasan berita ini.',
+            'body' => 'Isi lengkap berita ini.',
+            'is_published' => true,
+        ])->assertRedirect(route('admin.posts.index'));
+
+        $post = Post::query()->sole();
+        $this->assertSame('berita-baru-dari-kampus', $post->slug);
+
+        $this->get(route('admin.posts.index', ['q' => 'Kampus']))
+            ->assertOk()
+            ->assertSee('Berita Baru dari Kampus');
+
+        $this->put(route('admin.posts.update', $post), [
+            'title' => 'Berita Kampus Diperbarui',
+            'slug' => 'berita-kampus-diperbarui',
+            'type' => 'Pengumuman',
+            'author_name' => 'Biro Akademik',
+            'excerpt' => 'Ringkasan baru.',
+            'body' => 'Konten baru.',
+            'is_published' => '1',
+        ])->assertRedirect(route('admin.posts.index'));
+
+        $this->assertDatabaseHas('posts', [
+            'id' => $post->id,
+            'slug' => 'berita-kampus-diperbarui',
+            'type' => 'Pengumuman',
+        ]);
+
+        $this->delete(route('admin.posts.destroy', $post))->assertRedirect(route('admin.posts.index'));
+        $this->assertDatabaseMissing('posts', ['id' => $post->id]);
+    }
+
+    public function test_admin_can_manage_teaching_material_uploads_on_configured_disk(): void
+    {
+        config(['filesystems.default' => 'public']);
+        Storage::fake('public');
+        $admin = User::factory()->create(['role' => 'admin']);
+        $program = StudyProgram::factory()->create();
+
+        $this->actingAs($admin)->post(route('admin.teaching-materials.store'), [
+            'title' => 'Modul Pembelajaran Digital',
+            'category' => 'Modul',
+            'study_program_id' => $program->id,
+            'author_name' => 'Dosen Pengampu',
+            'description' => 'Deskripsi modul.',
+            'file' => UploadedFile::fake()->create('modul.pdf', 128, 'application/pdf'),
+            'cover' => UploadedFile::fake()->image('sampul.jpg', 120, 90),
+            'is_published' => '1',
+        ])->assertRedirect(route('admin.teaching-materials.index'));
+
+        $material = TeachingMaterial::query()->sole();
+        $this->assertSame('modul-pembelajaran-digital', $material->slug);
+        $this->assertSame('PDF', $material->file_type);
+        Storage::disk('public')->assertExists($material->file_path);
+        Storage::disk('public')->assertExists($material->cover_path);
+        $this->get(route('media.show', ['path' => $material->cover_path]))->assertOk();
+
+        $this->get(route('materials.download', $material->slug))
+            ->assertDownload('modul-pembelajaran-digital.pdf');
+        $this->assertSame(1, $material->fresh()->download_count);
+    }
+
+    public function test_upload_validation_enforces_image_and_teaching_material_size_limits(): void
+    {
+        config(['filesystems.default' => 'public']);
+        Storage::fake('public');
+        $this->actingAs(User::factory()->create(['role' => 'admin']));
+
+        $this->post(route('admin.posts.store'), [
+            'title' => 'Berita dengan gambar besar',
+            'type' => 'Berita',
+            'author_name' => 'Humas',
+            'excerpt' => 'Ringkasan.',
+            'body' => 'Isi.',
+            'image' => UploadedFile::fake()->image('terlalu-besar.jpg', 100, 100)->size(2049),
+        ])->assertSessionHasErrors('image');
+
+        $this->post(route('admin.teaching-materials.store'), [
+            'title' => 'Materi dengan berkas besar',
+            'category' => 'Modul',
+            'author_name' => 'Dosen',
+            'description' => 'Deskripsi.',
+            'file' => UploadedFile::fake()->create('terlalu-besar.pdf', 10241, 'application/pdf'),
+        ])->assertSessionHasErrors('file');
+    }
+
+    public function test_public_news_and_program_pages_only_use_published_database_records(): void
+    {
+        Post::factory()->create([
+            'title' => 'Berita Database Tayang',
+            'slug' => 'berita-database-tayang',
+            'is_published' => true,
+            'published_at' => now(),
+        ]);
+        Post::factory()->create([
+            'title' => 'Berita Database Draft',
+            'slug' => 'berita-database-draft',
+            'is_published' => false,
+            'published_at' => now(),
+        ]);
+        StudyProgram::factory()->create([
+            'name' => 'Program Database Aktif',
+            'slug' => 'program-database-aktif',
+            'is_published' => true,
+        ]);
+
+        $this->get(route('news.index'))
+            ->assertOk()
+            ->assertSee('Berita Database Tayang')
+            ->assertDontSee('Berita Database Draft');
+        $this->get(route('programs.index'))
+            ->assertOk()
+            ->assertSee('Program Database Aktif');
+    }
+
+    public function test_editor_is_forbidden_from_creating_admin_only_module_content(): void
+    {
+        $this->actingAs(User::factory()->create(['role' => 'editor']))
+            ->get(route('admin.facilities.create'))
+            ->assertForbidden();
+
+        $this->post(route('admin.facilities.store'), [])->assertForbidden();
+    }
+}

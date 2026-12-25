@@ -102,17 +102,18 @@ class AdminAccessTest extends TestCase
         $this->actingAs($admin);
 
         foreach ([
-            'admin.users.index',
-            'admin.pages.index',
-            'admin.posts.index',
-            'admin.study-programs.index',
-            'admin.facilities.index',
-            'admin.hero-slides.index',
-            'admin.testimonials.index',
-            'admin.site-links.index',
-            'admin.teaching-materials.index',
-        ] as $routeName) {
-            $this->get(route($routeName))->assertOk();
+            'users',
+            'pages',
+            'posts',
+            'study-programs',
+            'facilities',
+            'hero-slides',
+            'testimonials',
+            'site-links',
+            'teaching-materials',
+        ] as $module) {
+            $this->get(route('admin.'.$module.'.index'))->assertOk();
+            $this->get(route('admin.'.$module.'.create'))->assertOk();
         }
     }
 

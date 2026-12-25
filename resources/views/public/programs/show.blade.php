@@ -30,7 +30,6 @@
                 <div class="flex justify-between gap-4 py-3"><dt class="text-secondary">Jenjang</dt><dd class="font-semibold text-ink">{{ $program['degree'] }}</dd></div>
                 <div class="flex justify-between gap-4 py-3"><dt class="text-secondary">Fakultas</dt><dd class="text-right font-semibold text-ink">{{ $program['faculty'] }}</dd></div>
                 <div class="flex justify-between gap-4 py-3"><dt class="text-secondary">Akreditasi</dt><dd class="font-semibold text-ink">{{ $program['accreditation'] }}</dd></div>
-                <div class="flex justify-between gap-4 py-3"><dt class="text-secondary">Mahasiswa aktif</dt><dd class="font-semibold text-ink">{{ $program['students'] }}</dd></div>
             </dl>
             <a href="{{ route('programs.index') }}" class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-4 py-3 text-sm font-bold text-white transition hover:bg-primary-hover"><x-public.icon name="arrow-right" class="h-4 w-4" />Lihat program lainnya</a>
         </aside>

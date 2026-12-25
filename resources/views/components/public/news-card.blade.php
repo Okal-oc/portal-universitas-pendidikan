@@ -4,7 +4,7 @@
     <article class="surface-card flex h-full min-h-[132px] overflow-hidden">
         <a href="{{ route('news.show', $post['slug']) }}" class="group block w-24 shrink-0 overflow-hidden bg-subtle sm:w-28" aria-label="Baca: {{ $post['title'] }}">
             @if ($post['image'])
-                <img src="{{ asset($post['image']) }}" alt="" class="h-full min-h-[132px] w-full object-cover transition duration-300 group-hover:scale-[1.04]" loading="lazy">
+                <img src="{{ $post['image'] }}" alt="" class="h-full min-h-[132px] w-full object-cover transition duration-300 group-hover:scale-[1.04]" loading="lazy">
             @else
                 <x-public.image-placeholder class="h-full min-h-[132px] w-full" />
             @endif
@@ -24,7 +24,7 @@
     <article class="surface-card flex h-full flex-col overflow-hidden">
         <a href="{{ route('news.show', $post['slug']) }}" class="group block overflow-hidden bg-subtle" aria-label="Baca: {{ $post['title'] }}">
             @if ($post['image'])
-                <img src="{{ asset($post['image']) }}" alt="" class="h-48 w-full object-cover transition duration-300 group-hover:scale-[1.03]" loading="lazy">
+                <img src="{{ $post['image'] }}" alt="" class="h-48 w-full object-cover transition duration-300 group-hover:scale-[1.03]" loading="lazy">
             @else
                 <x-public.image-placeholder class="h-48 w-full" />
             @endif

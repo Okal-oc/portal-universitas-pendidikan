@@ -17,7 +17,7 @@
         @foreach ($facilities as $facility)
             <article class="surface-card overflow-hidden sm:grid sm:grid-cols-5">
                 @if ($facility['image'])
-                    <img src="{{ asset($facility['image']) }}" alt="{{ $facility['name'] }}" class="h-56 w-full object-cover sm:col-span-2 sm:h-full" loading="lazy">
+                    <img src="{{ $facility['image'] }}" alt="{{ $facility['name'] }}" class="h-56 w-full object-cover sm:col-span-2 sm:h-full" loading="lazy">
                 @else
                     <x-public.image-placeholder icon="book" class="h-56 w-full sm:h-full sm:min-h-56 sm:col-span-2" />
                 @endif
@@ -25,7 +25,7 @@
                     <span class="rounded-full bg-primary-container px-3 py-1 text-xs font-bold text-primary">{{ $facility['category'] }}</span>
                     <h2 class="mt-4 font-display text-2xl font-bold leading-tight text-primary">{{ $facility['name'] }}</h2>
                     <p class="mt-3 text-sm leading-6 text-secondary">{{ $facility['description'] }}</p>
-                    <p class="mt-5 border-t border-border pt-4 text-xs font-semibold text-secondary">{{ $facility['meta'] }}</p>
+                    @if($facility['meta'])<p class="mt-5 border-t border-border pt-4 text-xs font-semibold text-secondary">{{ $facility['meta'] }}</p>@endif
                 </div>
             </article>
         @endforeach
