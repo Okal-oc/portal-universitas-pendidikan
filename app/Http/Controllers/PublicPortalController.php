@@ -10,10 +10,12 @@ use App\Models\StudyProgram;
 use App\Models\TeachingMaterial;
 use App\Models\Testimonial;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\StreamedResponse;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Throwable;
 
 class PublicPortalController extends Controller
@@ -122,7 +124,13 @@ class PublicPortalController extends Controller
         $category = (string) $request->query('kategori', 'Semua');
         $programSlug = (string) $request->query('program_studi', 'Semua');
         $query = TeachingMaterial::query()->where('is_published', true)->with('studyProgram');
-        $categories = TeachingMaterial::query()->where('is_published', true)->select('category')->distinct()->orderBy('category')->pluck('category');
+        $categories = TeachingMaterial::query()
+            ->where('is_published', true)
+            ->select('category')
+            ->distinct()
+            ->orderBy('category')
+            ->pluck('category')
+            ->all();
 
         if ($search !== '') {
             $query->where(fn (Builder $builder) => $builder
@@ -132,7 +140,7 @@ class PublicPortalController extends Controller
                 ->orWhereHas('studyProgram', fn (Builder $programQuery) => $programQuery->whereLike('name', '%'.$search.'%')));
         }
 
-        if ($category !== 'Semua' && $categories->contains($category)) {
+        if ($category !== 'Semua' && in_array($category, $categories, true)) {
             $query->where('category', $category);
         } else {
             $category = 'Semua';
@@ -180,22 +188,44 @@ class PublicPortalController extends Controller
     public function download(string $slug): StreamedResponse
     {
         $material = TeachingMaterial::query()->where('slug', $slug)->where('is_published', true)->firstOrFail();
-        $diskName = (string) config('filesystems.default');
+        $path = (string) $material->file_path;
+
+        if ($path === '') {
+            abort(404);
+        }
+
+        $diskName = (string) config('filesystems.default', 'public');
+        /** @var FilesystemAdapter $disk */
         $disk = Storage::disk($diskName);
 
         try {
-            $fileExists = $disk->exists($material->file_path);
-        } catch (Throwable) {
+            $fileExists = $disk->exists($path);
+        } catch (Throwable $e) {
+            report($e);
             $fileExists = false;
         }
 
-        abort_unless($fileExists, 404);
+        if (! $fileExists) {
+            abort(404);
+        }
+
+        $extension = Str::lower((string) $material->file_type) ?: 'pdf';
+        $filename = (Str::slug($material->title) ?: 'perangkat-ajar').'.'.$extension;
+
+        try {
+            $response = $disk->download($path, $filename);
+        } catch (Throwable $e) {
+            if ($e instanceof HttpExceptionInterface) {
+                throw $e;
+            }
+
+            report($e);
+            abort(404);
+        }
+
         $material->increment('download_count');
 
-        return $disk->download(
-            $material->file_path,
-            Str::slug($material->title).'.'.Str::lower($material->file_type),
-        );
+        return $response;
     }
 
     /** @return array<string, mixed> */
@@ -209,7 +239,7 @@ class PublicPortalController extends Controller
             'author' => $post->author_name,
             'excerpt' => $post->excerpt,
             'image' => $this->mediaUrl($post->image_path),
-            'body' => array_values(array_filter(preg_split('/\\R{2,}/', $post->body) ?: [$post->body])),
+            'body' => array_values(array_filter(preg_split('/\R{2,}/', $post->body) ?: [$post->body])),
         ];
     }
 
@@ -254,10 +284,10 @@ class PublicPortalController extends Controller
             'program_name' => $program?->name ?? 'Umum',
             'course' => $material->category,
             'author' => $material->author_name,
-            'size' => $this->humanFileSize($material->file_size),
+            'size' => $this->humanFileSize((int) $material->file_size),
             'file_type' => $material->file_type,
-            'downloads' => number_format($material->download_count, 0, ',', '.'),
-            'download_count' => $material->download_count,
+            'downloads' => number_format((int) $material->download_count, 0, ',', '.'),
+            'download_count' => (int) $material->download_count,
             'updated_at' => $material->updated_at?->translatedFormat('d F Y'),
             'description' => $material->description,
             'faculty' => $program?->faculty ?? 'Universitas Pendidikan',
@@ -271,21 +301,25 @@ class PublicPortalController extends Controller
             return null;
         }
 
-        $diskName = (string) config('filesystems.default');
+        $diskName = (string) config('filesystems.default', 'public');
+        /** @var FilesystemAdapter $disk */
         $disk = Storage::disk($diskName);
-        $driver = config('filesystems.disks.'.$diskName.'.driver');
+        $driver = (string) config('filesystems.disks.'.$diskName.'.driver');
 
         if ($driver !== 'local') {
             try {
                 return $disk->url($path);
-            } catch (Throwable) {
+            } catch (Throwable $e) {
+                report($e);
+
                 return null;
             }
         }
 
         try {
             $fileExists = $disk->exists($path);
-        } catch (Throwable) {
+        } catch (Throwable $e) {
+            report($e);
             $fileExists = false;
         }
 

@@ -109,6 +109,33 @@ class AdminCrudTest extends TestCase
         ])->assertSessionHasErrors('file');
     }
 
+    public function test_public_material_repository_renders_category_filters_and_applies_them(): void
+    {
+        $program = StudyProgram::factory()->create(['is_published' => true]);
+        TeachingMaterial::factory()->for($program)->create([
+            'title' => 'RPS yang dapat difilter',
+            'slug' => 'rps-yang-dapat-difilter',
+            'category' => 'RPS',
+            'is_published' => true,
+        ]);
+        TeachingMaterial::factory()->for($program)->create([
+            'title' => 'Modul yang tidak dipilih',
+            'slug' => 'modul-yang-tidak-dipilih',
+            'category' => 'Modul',
+            'is_published' => true,
+        ]);
+
+        $this->get(route('materials.index'))
+            ->assertOk()
+            ->assertSee('RPS')
+            ->assertSee('Modul');
+
+        $this->get(route('materials.index', ['kategori' => 'RPS']))
+            ->assertOk()
+            ->assertSee('RPS yang dapat difilter')
+            ->assertDontSee('Modul yang tidak dipilih');
+    }
+
     public function test_public_news_and_program_pages_only_use_published_database_records(): void
     {
         Post::factory()->create([

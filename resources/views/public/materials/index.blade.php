@@ -31,9 +31,15 @@
             </div>
         </form>
         <div class="mt-5 flex flex-col gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
+            @php
+                $categoryList = $categories instanceof \Illuminate\Support\Collection
+                    ? $categories->all()
+                    : (array) $categories;
+                $categoryOptions = array_values(array_unique(array_merge(['Semua'], $categoryList)));
+            @endphp
             <div class="flex flex-wrap items-center gap-2" aria-label="Filter kategori perangkat ajar">
                 <span class="mr-1 text-sm font-semibold text-ink">Kategori:</span>
-                @foreach (array_merge(['Semua'], $categories) as $categoryOption)
+                @foreach ($categoryOptions as $categoryOption)
                     <a href="{{ request()->fullUrlWithQuery(['kategori' => $categoryOption === 'Semua' ? null : $categoryOption, 'page' => null]) }}" @class(['rounded-full px-3.5 py-2 text-xs font-bold transition', 'bg-primary text-white' => $category === $categoryOption, 'bg-subtle text-secondary hover:bg-muted' => $category !== $categoryOption])>{{ $categoryOption }}</a>
                 @endforeach
             </div>
