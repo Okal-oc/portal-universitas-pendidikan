@@ -9,8 +9,17 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.js'],
             refresh: true,
             fonts: [
-                bunny('Instrument Sans', {
-                    weights: [400, 500, 600],
+                bunny('Yrsa', {
+                    weights: [700],
+                    optimizedFallbacks: false,
+                }),
+                bunny('Commissioner', {
+                    weights: [400, 600, 700],
+                    optimizedFallbacks: false,
+                }),
+                bunny('Source Code Pro', {
+                    weights: [500],
+                    optimizedFallbacks: false,
                 }),
             ],
         }),
