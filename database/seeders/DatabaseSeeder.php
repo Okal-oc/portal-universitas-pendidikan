@@ -12,8 +12,10 @@ use App\Models\TeachingMaterial;
 use App\Models\Testimonial;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use RuntimeException;
+use Throwable;
 
 class DatabaseSeeder extends Seeder
 {
@@ -244,8 +246,42 @@ class DatabaseSeeder extends Seeder
         $filePath = 'teaching-materials/contoh-perangkat-ajar.pdf';
         $fileContents = $this->samplePdf();
 
-        if (! $disk->exists($filePath)) {
-            $disk->put($filePath, $fileContents);
+        try {
+            $fileExists = $disk->exists($filePath);
+        } catch (Throwable $exception) {
+            Log::error('Gagal memeriksa berkas contoh seeder di storage.', [
+                'disk' => config('filesystems.default'),
+                'path' => $filePath,
+                'exception_message' => $exception->getMessage(),
+                'exception' => $exception,
+            ]);
+
+            throw $exception;
+        }
+
+        if (! $fileExists) {
+            try {
+                $stored = $disk->put($filePath, $fileContents);
+            } catch (Throwable $exception) {
+                Log::error('Gagal menyimpan berkas contoh seeder ke storage.', [
+                    'disk' => config('filesystems.default'),
+                    'path' => $filePath,
+                    'exception_message' => $exception->getMessage(),
+                    'exception' => $exception,
+                ]);
+
+                throw $exception;
+            }
+
+            if (! $stored) {
+                $exception = new RuntimeException('Gagal menyimpan berkas contoh seeder ke storage.');
+                Log::error($exception->getMessage(), [
+                    'disk' => config('filesystems.default'),
+                    'path' => $filePath,
+                ]);
+
+                throw $exception;
+            }
         }
 
         $records = [

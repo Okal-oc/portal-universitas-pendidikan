@@ -17,10 +17,12 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 use RuntimeException;
+use Throwable;
 
 class AdminModuleController extends Controller
 {
@@ -214,10 +216,32 @@ class AdminModuleController extends Controller
                 continue;
             }
             if ($request->hasFile($input)) {
-                $newPath = $request->file($input)->store('portal/'.$module, config('filesystems.default'));
+                $disk = (string) config('filesystems.default');
+
+                try {
+                    $newPath = $request->file($input)->store('portal/'.$module, $disk);
+                } catch (Throwable $exception) {
+                    Log::error('Unggahan berkas gagal disimpan ke storage.', [
+                        'disk' => $disk,
+                        'module' => $module,
+                        'field' => $input,
+                        'exception_message' => $exception->getMessage(),
+                        'exception' => $exception,
+                    ]);
+
+                    throw new RuntimeException('Unggahan berkas gagal disimpan.', previous: $exception);
+                }
+
                 if (! is_string($newPath)) {
+                    Log::error('Storage gagal menyimpan berkas dan tidak mengembalikan path.', [
+                        'disk' => $disk,
+                        'module' => $module,
+                        'field' => $input,
+                    ]);
+
                     throw new RuntimeException('Unggahan berkas gagal disimpan.');
                 }
+
                 $data[$attribute] = $newPath;
             } elseif ($record !== null) {
                 unset($data[$attribute]);
