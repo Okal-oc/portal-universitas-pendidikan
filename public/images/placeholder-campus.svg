@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <linearGradient id="background" x1="70" y1="40" x2="1110" y2="690" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DCE7FF"/>
+      <stop offset="1" stop-color="#F4E8C2"/>
+    </linearGradient>
+    <linearGradient id="book" x1="402" y1="250" x2="800" y2="514" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1E477E"/>
+      <stop offset="1" stop-color="#0F2A56"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" rx="28" fill="url(#background)"/>
+  <circle cx="1010" cy="145" r="76" fill="#EAB308" fill-opacity=".42"/>
+  <circle cx="180" cy="590" r="122" fill="#fff" fill-opacity=".32"/>
+  <path d="M0 548c174-59 302-62 461-13 197 60 401 69 739-44v229H0V548Z" fill="#fff" fill-opacity=".42"/>
+  <path d="M600 278c-65-50-145-63-238-42v220c93-21 173-8 238 42V278Z" fill="url(#book)"/>
+  <path d="M600 278c65-50 145-63 238-42v220c-93-21-173-8-238 42V278Z" fill="#315D91"/>
+  <path d="M600 278v220M405 300c60-10 111-3 157 18m-157 26c60-10 111-3 157 18m238-62c-60-10-111-3-157 18m157 26c-60-10-111-3-157 18" stroke="#fff" stroke-opacity=".66" stroke-width="10" stroke-linecap="round"/>
+  <path d="M600 229c-22-37-18-72 12-105 28 33 34 68 12 105" fill="#EAB308"/>
+</svg>

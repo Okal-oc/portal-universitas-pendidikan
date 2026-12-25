@@ -311,10 +311,21 @@ class PublicPortalController extends Controller
         ];
     }
 
-    private function mediaUrl(?string $path): ?string
+    private function mediaUrl(?string $path): string
     {
-        if ($path === null || $path === '') {
-            return null;
+        $placeholder = asset('images/placeholder-campus.svg');
+
+        if ($path === null || trim($path) === '') {
+            return $placeholder;
+        }
+
+        $path = ltrim(str_replace('\\', '/', trim($path)), '/');
+        while (Str::startsWith($path, 'portal/portal/')) {
+            $path = substr($path, strlen('portal/'));
+        }
+
+        if (Str::startsWith($path, 'images/') || is_file(public_path($path))) {
+            return asset($path);
         }
 
         $diskName = (string) config('filesystems.default', 'public');
@@ -325,22 +336,22 @@ class PublicPortalController extends Controller
         if ($driver !== 'local') {
             try {
                 return $disk->url($path);
-            } catch (Throwable $e) {
-                report($e);
+            } catch (Throwable $exception) {
+                report($exception);
 
-                return null;
+                return $placeholder;
             }
         }
 
         try {
             $fileExists = $disk->exists($path);
-        } catch (Throwable $e) {
-            report($e);
+        } catch (Throwable $exception) {
+            report($exception);
             $fileExists = false;
         }
 
         if (! $fileExists) {
-            return Str::startsWith($path, 'portal/') ? null : asset($path);
+            return $placeholder;
         }
 
         return Str::startsWith($path, 'portal/') ? route('media.show', ['path' => $path]) : $disk->url($path);

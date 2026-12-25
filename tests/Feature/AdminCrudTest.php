@@ -177,6 +177,44 @@ class AdminCrudTest extends TestCase
             ->assertDontSee('Modul yang tidak dipilih');
     }
 
+    public function test_public_images_use_bundled_assets_or_storage_urls_without_duplicate_prefixes(): void
+    {
+        config(['filesystems.default' => 's3']);
+        $bundledPost = Post::factory()->create([
+            'title' => 'Berita dengan gambar bawaan',
+            'slug' => 'berita-gambar-bawaan',
+            'image_path' => 'images/berita-simposium.jpg',
+            'is_published' => true,
+        ]);
+
+        $this->get(route('news.show', $bundledPost->slug))
+            ->assertOk()
+            ->assertSee(asset('images/berita-simposium.jpg'));
+
+        Storage::fake('s3');
+        $uploadedPost = Post::factory()->create([
+            'title' => 'Berita dengan sampul Storage',
+            'slug' => 'berita-sampul-storage',
+            'image_path' => 'portal/portal/posts/sampul.png',
+            'is_published' => true,
+        ]);
+
+        $response = $this->get(route('news.show', $uploadedPost->slug))->assertOk();
+        $response->assertSee('portal/posts/sampul.png');
+        $response->assertDontSee('portal/portal/posts/sampul.png');
+
+        $placeholderPost = Post::factory()->create([
+            'title' => 'Berita tanpa sampul',
+            'slug' => 'berita-tanpa-sampul',
+            'image_path' => null,
+            'is_published' => true,
+        ]);
+
+        $this->get(route('news.show', $placeholderPost->slug))
+            ->assertOk()
+            ->assertSee(asset('images/placeholder-campus.svg'));
+    }
+
     public function test_public_news_and_program_pages_only_use_published_database_records(): void
     {
         Post::factory()->create([
