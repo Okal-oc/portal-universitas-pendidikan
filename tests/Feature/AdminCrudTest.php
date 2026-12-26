@@ -75,19 +75,28 @@ class AdminCrudTest extends TestCase
             ->assertOk()
             ->assertSee('bg-gradient-to-br from-primary-container', false);
 
-        $this->actingAs(User::factory()->create(['role' => 'admin']))
-            ->put(route('admin.pages.update', $page), [
-                'page_key' => 'welcome',
-                'title' => 'Sambutan Rektor',
-                'content' => [
-                    'heading' => 'Sambutan untuk sivitas akademika.',
-                    'body' => 'Selamat datang di universitas.',
-                    'author' => 'Rektor Universitas',
-                    'position' => 'Rektor',
-                ],
-                'image' => UploadedFile::fake()->image('rektor.jpg', 120, 160),
-                'is_published' => '1',
-            ])->assertRedirect(route('admin.pages.index'));
+        $admin = User::factory()->create(['role' => 'admin']);
+        $this->actingAs($admin)
+            ->get(route('admin.pages.edit', $page))
+            ->assertOk()
+            ->assertSee('enctype="multipart/form-data"', false)
+            ->assertSee('name="content[heading]"', false)
+            ->assertSee('value="Sambutan untuk sivitas akademika."', false)
+            ->assertSee('name="content[author]"', false)
+            ->assertSee('name="image"', false);
+
+        $this->put(route('admin.pages.update', $page), [
+            'page_key' => 'welcome',
+            'title' => 'Sambutan Rektor',
+            'content' => [
+                'heading' => 'Sambutan untuk sivitas akademika.',
+                'body' => 'Selamat datang di universitas.',
+                'author' => 'Rektor Universitas',
+                'position' => 'Rektor',
+            ],
+            'image' => UploadedFile::fake()->image('rektor.jpg', 120, 160),
+            'is_published' => '1',
+        ])->assertRedirect(route('admin.pages.index'));
 
         $page->refresh();
         $this->assertNotNull($page->image_path);

@@ -43,7 +43,7 @@
                         <input id="field-{{ $fieldName }}" type="file" name="{{ $fieldName }}" @required($isRequired) accept="{{ $field['type'] === 'image' ? ($field['accept'] ?? 'image/*') : '.pdf,.docx,.pptx' }}" class="block w-full rounded-md border border-border bg-surface text-sm file:mr-4 file:min-h-11 file:border-0 file:bg-primary-container file:px-4 file:font-semibold file:text-primary">
                         <span class="text-xs text-secondary">{{ $field['type'] === 'image' ? 'JPG, PNG, WebP, maks. 2 MB.' : 'PDF, DOCX, atau PPTX, maks. 10 MB.' }}</span>
                     @else
-                        <input id="field-{{ $fieldName }}" type="{{ $field['type'] }}" name="{{ $fieldName }}" value="{{ $fieldValue }}" @required($isRequired) @if($field['type'] === 'password') autocomplete="new-password" @endif class="min-h-11 w-full rounded-md border border-border bg-surface px-3 text-sm focus:border-primary focus:ring-2 focus:ring-primary/15">
+                        <input id="field-{{ $fieldName }}" type="{{ $field['type'] }}" name="{{ $inputName }}" value="{{ $fieldValue }}" @required($isRequired) @if($field['type'] === 'password') autocomplete="new-password" @endif class="min-h-11 w-full rounded-md border border-border bg-surface px-3 text-sm focus:border-primary focus:ring-2 focus:ring-primary/15">
                     @endif
                 @endif
                 @error($fieldName)<span class="text-xs font-medium text-red-700">{{ $message }}</span>@enderror
