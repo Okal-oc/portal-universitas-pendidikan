@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Page;
 use App\Models\Post;
 use App\Models\StudyProgram;
 use App\Models\TeachingMaterial;
@@ -53,6 +54,85 @@ class AdminCrudTest extends TestCase
 
         $this->delete(route('admin.posts.destroy', $post))->assertRedirect(route('admin.posts.index'));
         $this->assertDatabaseMissing('posts', ['id' => $post->id]);
+    }
+
+    public function test_admin_can_upload_rektor_photo_to_configured_disk_and_it_is_shown_on_home(): void
+    {
+        config(['filesystems.default' => 's3']);
+        Storage::fake('s3');
+        $page = Page::factory()->create([
+            'page_key' => 'welcome',
+            'title' => 'Sambutan Rektor',
+            'content' => [
+                'heading' => 'Sambutan untuk sivitas akademika.',
+                'body' => 'Selamat datang di universitas.',
+                'author' => 'Rektor Universitas',
+                'position' => 'Rektor',
+            ],
+        ]);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('bg-gradient-to-br from-primary-container', false);
+
+        $this->actingAs(User::factory()->create(['role' => 'admin']))
+            ->put(route('admin.pages.update', $page), [
+                'page_key' => 'welcome',
+                'title' => 'Sambutan Rektor',
+                'content' => [
+                    'heading' => 'Sambutan untuk sivitas akademika.',
+                    'body' => 'Selamat datang di universitas.',
+                    'author' => 'Rektor Universitas',
+                    'position' => 'Rektor',
+                ],
+                'image' => UploadedFile::fake()->image('rektor.jpg', 120, 160),
+                'is_published' => '1',
+            ])->assertRedirect(route('admin.pages.index'));
+
+        $page->refresh();
+        $this->assertNotNull($page->image_path);
+        Storage::disk('s3')->assertExists($page->image_path);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('Foto Rektor Universitas')
+            ->assertSee($page->image_path);
+    }
+
+    public function test_rektor_photo_upload_requires_an_allowed_image_type_and_maximum_two_megabytes(): void
+    {
+        config(['filesystems.default' => 'public']);
+        Storage::fake('public');
+        $page = Page::factory()->create([
+            'page_key' => 'welcome',
+            'content' => [
+                'heading' => 'Sambutan.',
+                'body' => 'Isi sambutan.',
+                'author' => 'Rektor',
+                'position' => 'Rektor',
+            ],
+        ]);
+        $this->actingAs(User::factory()->create(['role' => 'admin']));
+        $data = [
+            'page_key' => 'welcome',
+            'title' => 'Sambutan Rektor',
+            'content' => [
+                'heading' => 'Sambutan.',
+                'body' => 'Isi sambutan.',
+                'author' => 'Rektor',
+                'position' => 'Rektor',
+            ],
+        ];
+
+        $this->put(route('admin.pages.update', $page), [
+            ...$data,
+            'image' => UploadedFile::fake()->create('rektor.gif', 100, 'image/gif'),
+        ])->assertSessionHasErrors('image');
+
+        $this->put(route('admin.pages.update', $page), [
+            ...$data,
+            'image' => UploadedFile::fake()->image('rektor.jpg', 100, 100)->size(2049),
+        ])->assertSessionHasErrors('image');
     }
 
     public function test_admin_can_manage_teaching_material_uploads_on_configured_disk(): void

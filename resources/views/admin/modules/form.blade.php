@@ -9,6 +9,7 @@
         @csrf
         @if ($record) @method('PUT') @endif
         @foreach ($config['fields'] as $field)
+            @continue($module === 'pages' && $field['name'] === 'image' && $record && $record->page_key !== 'welcome')
             @php
                 $fieldName = $field['name'];
                 $fieldValue = old($fieldName, data_get($record, $fieldName));
@@ -39,7 +40,7 @@
                             @if ($field['type'] === 'image')<img src="{{ $disk->exists($currentPath) ? (\Illuminate\Support\Str::startsWith($currentPath, 'portal/') ? route('media.show', ['path' => $currentPath]) : $disk->url($currentPath)) : asset($currentPath) }}" alt="Pratinjau {{ $field['label'] }}" class="h-32 w-fit max-w-full rounded-lg border border-border object-cover">@endif
                             @if ($fieldName === 'file')<span class="text-xs text-secondary">Berkas sudah tersimpan.</span>@endif
                         @endif
-                        <input id="field-{{ $fieldName }}" type="file" name="{{ $fieldName }}" @required($isRequired) accept="{{ $field['type'] === 'image' ? 'image/*' : '.pdf,.docx,.pptx' }}" class="block w-full rounded-md border border-border bg-surface text-sm file:mr-4 file:min-h-11 file:border-0 file:bg-primary-container file:px-4 file:font-semibold file:text-primary">
+                        <input id="field-{{ $fieldName }}" type="file" name="{{ $fieldName }}" @required($isRequired) accept="{{ $field['type'] === 'image' ? ($field['accept'] ?? 'image/*') : '.pdf,.docx,.pptx' }}" class="block w-full rounded-md border border-border bg-surface text-sm file:mr-4 file:min-h-11 file:border-0 file:bg-primary-container file:px-4 file:font-semibold file:text-primary">
                         <span class="text-xs text-secondary">{{ $field['type'] === 'image' ? 'JPG, PNG, WebP, maks. 2 MB.' : 'PDF, DOCX, atau PPTX, maks. 10 MB.' }}</span>
                     @else
                         <input id="field-{{ $fieldName }}" type="{{ $field['type'] }}" name="{{ $fieldName }}" value="{{ $fieldValue }}" @required($isRequired) @if($field['type'] === 'password') autocomplete="new-password" @endif class="min-h-11 w-full rounded-md border border-border bg-surface px-3 text-sm focus:border-primary focus:ring-2 focus:ring-primary/15">

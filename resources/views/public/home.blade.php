@@ -52,7 +52,11 @@
 <section id="sambutan-rektor" class="page-wrap section-space">
     <div class="grid overflow-hidden rounded-2xl border border-border bg-card shadow-sm lg:grid-cols-12">
         <div class="relative min-h-[320px] bg-subtle sm:min-h-[390px] lg:col-span-5">
-            <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary-container via-subtle to-accent-soft"><x-public.icon name="school" class="h-28 w-28 text-primary/30" /></div>
+            @if ($welcomeImage)
+                <img src="{{ $welcomeImage }}" alt="Foto {{ $welcome['author'] ?? 'Rektor' }}" class="absolute inset-0 h-full w-full object-cover" loading="lazy">
+            @else
+                <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary-container via-subtle to-accent-soft"><x-public.icon name="school" class="h-28 w-28 text-primary/30" /></div>
+            @endif
             @if (!empty($welcome['author']))<div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary/90 to-transparent p-6 pt-20 text-white">
                 <p class="font-display text-2xl font-bold">{{ $welcome['author'] }}</p>
                 <p class="mt-1 text-sm text-blue-100">{{ $welcome['position'] ?? '' }}</p>

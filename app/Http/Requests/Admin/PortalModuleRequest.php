@@ -90,6 +90,7 @@ class PortalModuleRequest extends FormRequest
         $pageKey = (string) $this->input('page_key');
         $unique = fn (string $table, string $column = 'slug') => Rule::unique($table, $column)->ignore($currentId);
         $image = ['nullable', 'image', 'max:2048'];
+        $welcomeImage = ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'];
         $published = ['sometimes', 'boolean'];
         $order = ['required', 'integer', 'min:0'];
         $safeUrl = function (string $attribute, mixed $value, \Closure $fail): void {
@@ -128,6 +129,7 @@ class PortalModuleRequest extends FormRequest
                 'content.mission.*' => ['required', 'string'],
                 'content.goals' => [$pageKey === 'vision-mission' ? 'required' : 'nullable', 'array', 'min:1'],
                 'content.goals.*' => ['required', 'string'],
+                'image' => $pageKey === 'welcome' ? $welcomeImage : ['prohibited'],
                 'is_published' => $published,
             ],
             'study-programs' => [

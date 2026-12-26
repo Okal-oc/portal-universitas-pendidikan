@@ -39,6 +39,7 @@ class PublicPortalController extends Controller
         return view('public.home', [
             'slides' => $slides,
             'welcome' => $welcomePage?->content ?? [],
+            'welcomeImage' => $welcomePage?->image_path ? $this->mediaUrl($welcomePage->image_path) : null,
             'news' => Post::query()->where('is_published', true)->where('type', 'Berita')->latest('published_at')->limit(3)->get()->map(fn (Post $post): array => $this->postData($post)),
             'announcements' => Post::query()->where('is_published', true)->where('type', 'Pengumuman')->latest('published_at')->limit(3)->get()->map(fn (Post $post): array => $this->postData($post)),
             'programs' => StudyProgram::query()->where('is_published', true)->orderBy('sort_order')->limit(3)->get()->map(fn (StudyProgram $program): array => $this->programData($program)),

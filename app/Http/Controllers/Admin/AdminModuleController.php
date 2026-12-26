@@ -39,6 +39,7 @@ class AdminModuleController extends Controller
             ['name' => 'page_key', 'label' => 'Kunci halaman', 'type' => 'text', 'required' => true], ['name' => 'title', 'label' => 'Judul', 'type' => 'text', 'required' => true],
             ['name' => 'content.heading', 'label' => 'Heading sambutan (welcome)', 'type' => 'text'], ['name' => 'content.body', 'label' => 'Isi sambutan (welcome)', 'type' => 'textarea'],
             ['name' => 'content.author', 'label' => 'Nama rektor (welcome)', 'type' => 'text'], ['name' => 'content.position', 'label' => 'Jabatan (welcome)', 'type' => 'text'],
+            ['name' => 'image', 'label' => 'Foto rektor (JPG, PNG, WebP; maks. 2 MB)', 'type' => 'image', 'accept' => '.jpg,.jpeg,.png,.webp'],
             ['name' => 'content.vision', 'label' => 'Visi (vision-mission)', 'type' => 'textarea'], ['name' => 'content.mission', 'label' => 'Misi (satu butir per baris)', 'type' => 'textarea-lines'],
             ['name' => 'content.goals', 'label' => 'Tujuan (satu butir per baris)', 'type' => 'textarea-lines'], ['name' => 'is_published', 'label' => 'Terbitkan', 'type' => 'checkbox'],
         ]],
@@ -160,7 +161,7 @@ class AdminModuleController extends Controller
         $record = $model::query()->findOrFail($request->route('record'));
         $data = $this->prepareData($request, $module, $request->validated(), $record);
         $oldFiles = collect($this->fileAttributes($module))
-            ->filter(fn (string $attribute): bool => array_key_exists($attribute, $data) && $record->{$attribute} !== $data[$attribute])
+            ->filter(fn (string $attribute): bool => array_key_exists($attribute, $data) && $record->{$attribute} !== null && $record->{$attribute} !== $data[$attribute])
             ->mapWithKeys(fn (string $attribute): array => [$attribute => $record->{$attribute}]);
         $record->update($data);
 
@@ -206,7 +207,7 @@ class AdminModuleController extends Controller
         $uploadFields = $module === 'teaching-materials'
             ? ['file' => 'file_path', 'cover' => 'cover_path']
             : ['image' => match ($module) {
-                'posts', 'study-programs', 'facilities', 'hero-slides' => 'image_path',
+                'posts', 'study-programs', 'facilities', 'hero-slides', 'pages' => 'image_path',
                 'testimonials' => 'avatar_path',
                 default => null,
             }];
@@ -272,7 +273,7 @@ class AdminModuleController extends Controller
     private function fileAttributes(string $module): array
     {
         return match ($module) {
-            'hero-slides', 'study-programs', 'facilities', 'posts' => ['image_path'],
+            'hero-slides', 'study-programs', 'facilities', 'posts', 'pages' => ['image_path'],
             'testimonials' => ['avatar_path'],
             'teaching-materials' => ['file_path', 'cover_path'],
             default => [],
